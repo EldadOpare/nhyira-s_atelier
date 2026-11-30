@@ -88,7 +88,7 @@ export default function AdminPortfolio() {
       action: (
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
           <DialogTrigger asChild>
-            <Button onClick={() => handleOpenModal()} className="bg-[#0D6E6E] hover:bg-[#0A4F4F] text-white rounded-[8px] text-[13px] font-medium h-9 px-4 gap-1.5">
+            <Button onClick={() => handleOpenModal()} className="bg-ink hover:bg-gold text-white rounded-[8px] text-[13px] font-medium h-9 px-4 gap-1.5">
               <Plus size={14} /> Add Work
             </Button>
           </DialogTrigger>
@@ -96,8 +96,8 @@ export default function AdminPortfolio() {
             {/* Header */}
             <DialogHeader className="px-6 py-5 border-b border-[#F1F0EE] shrink-0 text-left space-y-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-[10px] bg-[#0D6E6E]/[0.09] flex items-center justify-center shrink-0">
-                  <ImageIcon size={17} className="text-[#0D6E6E]" />
+                <div className="w-9 h-9 rounded-[10px] bg-gold-dark/[0.09] flex items-center justify-center shrink-0">
+                  <ImageIcon size={17} className="text-gold-dark" />
                 </div>
                 <div className="space-y-0.5">
                   <DialogTitle className="text-[16px] font-medium text-[#1C1917] leading-none">
@@ -119,7 +119,7 @@ export default function AdminPortfolio() {
                     <FormField control={form.control} name="title" render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-[11px] font-medium text-[#A8A29E] uppercase tracking-wider">Title</FormLabel>
-                        <FormControl><Input {...field} placeholder="e.g. Garden Party Setup" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-[#0D6E6E] focus-visible:border-[#0D6E6E] h-10 text-[13px]" /></FormControl>
+                        <FormControl><Input {...field} placeholder="e.g. Garden Party Setup" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-gold-dark focus-visible:border-gold-dark h-10 text-[13px]" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
@@ -128,7 +128,7 @@ export default function AdminPortfolio() {
                         <FormLabel className="text-[11px] font-medium text-[#A8A29E] uppercase tracking-wider">Category</FormLabel>
                         <Select onValueChange={field.onChange} value={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white rounded-[8px] border-[#E7E5E4] focus:ring-[#0D6E6E] h-10 text-[13px]">
+                            <SelectTrigger className="bg-white rounded-[8px] border-[#E7E5E4] focus:ring-gold-dark h-10 text-[13px]">
                               <SelectValue placeholder="Choose a category" />
                             </SelectTrigger>
                           </FormControl>
@@ -146,7 +146,7 @@ export default function AdminPortfolio() {
                   <FormField control={form.control} name="description" render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-[11px] font-medium text-[#A8A29E] uppercase tracking-wider">Description</FormLabel>
-                      <FormControl><Textarea {...field} placeholder="A short description of this work…" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-[#0D6E6E] focus-visible:border-[#0D6E6E] min-h-[80px] text-[13px] resize-none" /></FormControl>
+                      <FormControl><Textarea {...field} placeholder="A short description of this work…" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-gold-dark focus-visible:border-gold-dark min-h-[80px] text-[13px] resize-none" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )} />
@@ -167,19 +167,19 @@ export default function AdminPortfolio() {
                       onDrop={handleDrop}
                       className={`flex flex-col items-center justify-center gap-2.5 w-full rounded-[14px] border-2 border-dashed px-6 py-9 cursor-pointer transition-all duration-150 ${
                         dragOver
-                          ? "border-[#0D6E6E] bg-[#0D6E6E]/[0.05] scale-[0.995]"
-                          : "border-[#D6D3D1] hover:border-[#0D6E6E]/60 hover:bg-[#FAFAF9]"
+                          ? "border-gold-dark bg-gold-dark/[0.05] scale-[0.995]"
+                          : "border-[#D6D3D1] hover:border-gold-dark/60 hover:bg-stone-50"
                       } ${addingImage ? "opacity-70 pointer-events-none" : ""}`}
                     >
-                      <div className="w-12 h-12 rounded-full bg-[#0D6E6E]/[0.08] flex items-center justify-center">
-                        <UploadCloud size={22} className="text-[#0D6E6E]" />
+                      <div className="w-12 h-12 rounded-full bg-gold-dark/[0.08] flex items-center justify-center">
+                        <UploadCloud size={22} className="text-gold-dark" />
                       </div>
                       {addingImage ? (
-                        <span className="text-[13px] font-medium text-[#0D6E6E]">Uploading…</span>
+                        <span className="text-[13px] font-medium text-gold-dark">Uploading…</span>
                       ) : (
                         <>
                           <p className="text-[13px] text-[#57534E]">
-                            <span className="font-medium text-[#0D6E6E]">Click to upload</span> or drag and drop
+                            <span className="font-medium text-gold-dark">Click to upload</span> or drag and drop
                           </p>
                           <p className="text-[11px] text-[#A8A29E]">PNG, JPG or WEBP, up to 20MB each</p>
                         </>
@@ -208,7 +208,7 @@ export default function AdminPortfolio() {
                                 )}
 
                                 {index === 0 && (
-                                  <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-[4px] bg-[#0D6E6E] text-white text-[9px] font-medium tracking-wide">
+                                  <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-[4px] bg-gold-dark text-white text-[9px] font-medium tracking-wide">
                                     Cover
                                   </span>
                                 )}
@@ -261,14 +261,14 @@ export default function AdminPortfolio() {
                     <FormField control={form.control} name="packageDetails" render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-[11px] font-medium text-[#A8A29E] uppercase tracking-wider">Package Details</FormLabel>
-                        <FormControl><Textarea {...field} placeholder="What's included…" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-[#0D6E6E] focus-visible:border-[#0D6E6E] min-h-[70px] text-[13px] resize-none" /></FormControl>
+                        <FormControl><Textarea {...field} placeholder="What's included…" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-gold-dark focus-visible:border-gold-dark min-h-[70px] text-[13px] resize-none" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
                     <FormField control={form.control} name="estimatedBudget" render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-[11px] font-medium text-[#A8A29E] uppercase tracking-wider">Estimated Budget</FormLabel>
-                        <FormControl><Input {...field} placeholder="e.g. GHS 2,000" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-[#0D6E6E] focus-visible:border-[#0D6E6E] h-10 text-[13px]" /></FormControl>
+                        <FormControl><Input {...field} placeholder="e.g. GHS 2,000" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-gold-dark focus-visible:border-gold-dark h-10 text-[13px]" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
@@ -277,7 +277,7 @@ export default function AdminPortfolio() {
                   <FormField control={form.control} name="tags" render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-[11px] font-medium text-[#A8A29E] uppercase tracking-wider">Tags</FormLabel>
-                      <FormControl><Input {...field} placeholder="balloons, floral, pastel" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-[#0D6E6E] focus-visible:border-[#0D6E6E] h-10 text-[13px]" /></FormControl>
+                      <FormControl><Input {...field} placeholder="balloons, floral, pastel" className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-gold-dark focus-visible:border-gold-dark h-10 text-[13px]" /></FormControl>
                       <p className="text-[11px] text-[#A8A29E] mt-1">Separate with commas.</p>
                       <FormMessage />
                     </FormItem>
@@ -290,7 +290,7 @@ export default function AdminPortfolio() {
                         <FormLabel className="text-[13px] font-medium text-[#1C1917] !mt-0">Publish to site</FormLabel>
                         <p className="text-[11.5px] text-[#A8A29E]">When on, this work appears on the public site.</p>
                       </div>
-                      <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} className="data-[state=checked]:bg-[#0D6E6E]" /></FormControl>
+                      <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} className="data-[state=checked]:bg-gold-dark" /></FormControl>
                     </FormItem>
                   )} />
                 </form>
@@ -302,7 +302,7 @@ export default function AdminPortfolio() {
               <Button type="button" variant="ghost" onClick={() => setIsModalOpen(false)} className="text-[13px] font-medium text-[#57534E] hover:bg-[#F1F0EE] rounded-[8px] h-10 px-4">
                 Cancel
               </Button>
-              <Button type="submit" form="portfolio-form" disabled={createItem.isPending || updateItem.isPending} className="bg-[#0D6E6E] hover:bg-[#0A4F4F] text-white rounded-[8px] font-medium text-[13px] h-10 px-5">
+              <Button type="submit" form="portfolio-form" disabled={createItem.isPending || updateItem.isPending} className="bg-ink hover:bg-gold text-white rounded-[8px] font-medium text-[13px] h-10 px-5">
                 {createItem.isPending || updateItem.isPending ? "Saving…" : editingId ? "Save changes" : "Create item"}
               </Button>
             </div>
@@ -358,7 +358,7 @@ export default function AdminPortfolio() {
         {tabs.map(tab => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id as any)}
             className={`px-4 py-1.5 rounded-[8px] text-[12px] font-medium transition-colors ${
-              activeTab === tab.id ? "bg-[#0D6E6E] text-white" : "text-[#AFAFAF] hover:bg-white hover:text-[#4B5563]"
+              activeTab === tab.id ? "bg-gold-dark text-white" : "text-[#AFAFAF] hover:bg-white hover:text-[#4B5563]"
             }`}>
             {tab.label}
           </button>

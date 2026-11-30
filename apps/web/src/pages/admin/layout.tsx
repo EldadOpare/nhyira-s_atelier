@@ -42,11 +42,11 @@ function NavItem({
       <Link href={href} onClick={onClick}>
         <div
           className={cn(
-            "flex items-center rounded-lg transition-colors cursor-pointer",
+            "flex items-center rounded-xl transition-colors cursor-pointer",
             collapsed ? "justify-center px-0 py-2.5 mx-1" : "gap-3 px-3 py-2.5",
             active
-              ? "bg-primary/10 text-primary font-medium"
-              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              ? "bg-gold-soft text-gold-dark font-medium"
+              : "text-slate-500 hover:bg-slate-100 hover:text-ink"
           )}
         >
           <Icon className="h-4 w-4 shrink-0" />
@@ -55,7 +55,7 @@ function NavItem({
       </Link>
 
       {collapsed && (
-        <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1.5 bg-card border border-border rounded-md text-xs text-foreground whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-md">
+        <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-2.5 py-1.5 bg-card border border-border rounded-md text-xs text-ink whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-md">
           {label}
         </div>
       )}
@@ -77,7 +77,7 @@ function AdminSidebar({
   return (
     <aside
       className={cn(
-        "fixed left-0 top-0 h-full bg-background z-40 flex flex-col transition-all duration-200",
+        "fixed left-0 top-0 h-full bg-stone-50 z-40 flex flex-col transition-all duration-200",
         collapsed ? "w-14" : "w-56",
         isMobile && !isOpen && "-translate-x-full"
       )}
@@ -87,19 +87,19 @@ function AdminSidebar({
         {isMobile && !collapsed && (
           <button
             onClick={onClose}
-            className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground"
+            className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-muted transition-colors text-slate-500"
             aria-label="Close menu"
           >
             <X className="h-4 w-4" />
           </button>
         )}
         {collapsed ? (
-          <span className="font-brand text-[26px] text-[#C9A84C] leading-none">N</span>
+          <span className="font-brand text-[26px] text-gold leading-none">N</span>
         ) : (
           <>
-            <span className="font-brand text-[44px] text-[#C9A84C] leading-tight">Nhyira's</span>
-            <p className="text-sm font-medium text-foreground mt-1">Atelier Admin</p>
-            <p className="text-[10px] tracking-[0.08em] uppercase text-muted-foreground/55">
+            <span className="font-brand text-[44px] text-gold leading-tight">Nhyira's</span>
+            <p className="text-sm font-medium text-ink mt-1">Atelier Admin</p>
+            <p className="text-[10px] tracking-[0.08em] uppercase text-slate-500/55">
               Management System
             </p>
           </>
@@ -118,7 +118,7 @@ function AdminSidebar({
           <div className="px-3 space-y-3">
             {NAV_SECTIONS.map(section => (
               <div key={section.label}>
-                <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <p className="px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-slate-500">
                   {section.label}
                 </p>
                 <div className="mt-1 space-y-0.5">
@@ -143,13 +143,13 @@ function AdminSidebar({
               )}
               aria-label="Account menu"
             >
-              <div className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-[11px] font-medium shrink-0">
+              <div className="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-[11px] font-medium shrink-0">
                 N
               </div>
               {!collapsed && (
                 <div className="flex flex-col min-w-0 flex-1 text-left">
-                  <span className="text-[12px] font-medium text-foreground truncate leading-tight">Nhyira</span>
-                  <span className="text-[10px] text-muted-foreground/60 truncate leading-tight">nhyiras_atelier</span>
+                  <span className="text-[12px] font-medium text-ink truncate leading-tight">Nhyira</span>
+                  <span className="text-[10px] text-slate-500/60 truncate leading-tight">nhyiras_atelier</span>
                 </div>
               )}
             </button>
@@ -164,14 +164,14 @@ function AdminSidebar({
         {!isMobile && (
           <button
             onClick={onToggleCollapse}
-            className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground"
+            className="p-1.5 rounded-lg hover:bg-muted transition-colors text-slate-500"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
           </button>
         )}
         {!collapsed && (
-          <p className="text-[10px] text-center text-muted-foreground/60">© Nhyira's Atelier</p>
+          <p className="text-[10px] text-center text-slate-500/60">© Nhyira's Atelier</p>
         )}
       </div>
     </aside>
@@ -199,8 +199,8 @@ function AdminShell({ children }: { children: React.ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <span className="text-[13px] text-muted-foreground font-sans tracking-wide">Loading…</span>
+      <div className="min-h-screen bg-stone-50 flex items-center justify-center">
+        <span className="text-[13px] text-slate-500 font-sans tracking-wide">Loading…</span>
       </div>
     );
   }
@@ -212,7 +212,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex min-h-screen bg-background font-sans">
+    <div className="flex min-h-screen bg-stone-50 font-sans">
       <AdminSidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -236,7 +236,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       )}>
         {/* Content card — fixed viewport height so the rounded bottom is always visible */}
         <div className={cn(
-          "bg-white flex flex-col overflow-hidden shadow-[0_2px_12px_hsl(0_0%_72%_/_0.35)]",
+          "bg-white flex flex-col overflow-hidden border border-slate-200/80",
           isMobile ? "h-screen" : "rounded-2xl h-[calc(100vh-1.5rem)]"
         )}>
           {isMobile && (
@@ -248,7 +248,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <span className="font-brand text-xl text-[#C9A84C]">Nhyira's</span>
+              <span className="font-brand text-xl text-gold">Nhyira's</span>
             </div>
           )}
 
@@ -256,11 +256,11 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           {header.title && (
             <div className="shrink-0 px-6 md:px-8 py-5 border-b border-border/60 flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <h1 className="text-xl font-medium text-foreground tracking-tight leading-tight truncate">
+                <h1 className="text-xl font-medium text-ink tracking-tight leading-tight truncate">
                   {header.title}
                 </h1>
                 {header.subtitle && (
-                  <p className="text-xs text-muted-foreground mt-0.5 truncate">{header.subtitle}</p>
+                  <p className="text-xs text-slate-500 mt-0.5 truncate">{header.subtitle}</p>
                 )}
               </div>
               {header.action && <div className="shrink-0">{header.action}</div>}

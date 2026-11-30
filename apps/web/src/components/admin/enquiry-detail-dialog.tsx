@@ -85,8 +85,8 @@ export function EnquiryDetailDialog({
         {/* Header */}
         <DialogHeader className="px-7 py-6 border-b border-[#F1F0EE] shrink-0 text-left space-y-0">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-[10px] bg-[#0D6E6E]/[0.09] flex items-center justify-center shrink-0 mt-0.5">
-              <MessageSquare size={18} className="text-[#0D6E6E]" />
+            <div className="w-10 h-10 rounded-[10px] bg-gold-dark/[0.09] flex items-center justify-center shrink-0 mt-0.5">
+              <MessageSquare size={18} className="text-gold-dark" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-3 flex-wrap mb-2">
@@ -109,7 +109,7 @@ export function EnquiryDetailDialog({
           <div className="grid grid-cols-2 gap-4 bg-[#FBFAF9] p-4 rounded-[10px] border border-[#F1F0EE]">
             <div>
               <p className="text-[10px] font-medium text-[#A8A29E] uppercase tracking-wider mb-1">Email</p>
-              <a href={`mailto:${current.email}`} className="text-[13px] text-[#0D6E6E] hover:underline break-all">{current.email}</a>
+              <a href={`mailto:${current.email}`} className="text-[13px] text-gold-dark hover:underline break-all">{current.email}</a>
             </div>
             <div>
               <p className="text-[10px] font-medium text-[#A8A29E] uppercase tracking-wider mb-1">Phone</p>
@@ -133,7 +133,7 @@ export function EnquiryDetailDialog({
           <div>
             <p className="text-[11px] font-medium text-[#A8A29E] uppercase tracking-wider mb-2">Status</p>
             <Select value={current.status} onValueChange={handleStatusChange}>
-              <SelectTrigger className="bg-white rounded-[8px] border-[#E7E5E4] h-10 focus:ring-[#0D6E6E] text-[13px]">
+              <SelectTrigger className="bg-white rounded-[8px] border-[#E7E5E4] h-10 focus:ring-gold-dark text-[13px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-white rounded-[8px] border-[#E7E5E4]">
@@ -152,11 +152,11 @@ export function EnquiryDetailDialog({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Jot down anything about this enquiry…"
-              className="bg-white rounded-[8px] border-[#E7E5E4] min-h-[90px] focus-visible:ring-[#0D6E6E] focus-visible:border-[#0D6E6E] text-[13px] resize-none"
+              className="bg-white rounded-[8px] border-[#E7E5E4] min-h-[90px] focus-visible:ring-gold-dark focus-visible:border-gold-dark text-[13px] resize-none"
             />
             {notesChanged && (
               <Button onClick={handleSaveNotes} disabled={updateEnquiry.isPending}
-                className="mt-2 bg-[#0D6E6E] hover:bg-[#0A4F4F] text-white rounded-[8px] font-medium text-[12px] h-8 px-3">
+                className="mt-2 bg-slate-950 hover:bg-gold text-white rounded-[8px] font-medium text-[12px] h-8 px-3">
                 {updateEnquiry.isPending ? "Saving…" : "Save notes"}
               </Button>
             )}
@@ -170,7 +170,7 @@ export function EnquiryDetailDialog({
             <Trash2 size={14} className="mr-1.5" /> {deleteEnquiry.isPending ? "Deleting…" : "Delete"}
           </Button>
           <a href={replyHref}>
-            <Button type="button" className="bg-[#0D6E6E] hover:bg-[#0A4F4F] text-white rounded-[8px] font-medium text-[13px] h-10 px-5">
+            <Button type="button" className="bg-slate-950 hover:bg-gold text-white rounded-[8px] font-medium text-[13px] h-10 px-5">
               <Mail size={14} className="mr-1.5" /> Reply by email
             </Button>
           </a>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Poppins:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Poppins:wght@300;400;500&family=Inter:wght@300;400;500&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -44,16 +44,22 @@
   --font-serif: var(--app-font-serif);
   --font-mono: var(--app-font-mono);
   
-  --font-heading: 'Cormorant Garamond', serif;
+  --font-heading: 'Poppins', sans-serif;
   --font-brand: 'Great Vibes', cursive;
-  --font-label: 'Inter', sans-serif;
+  --font-label: 'Poppins', sans-serif;
   --font-price: 'Poppins', sans-serif;
   --font-poppins: 'Poppins', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: 0.75rem;
+
+  --color-gold: #B08A32;
+  --color-gold-dark: #8F6F22;
+  --color-gold-soft: #F7F0DE;
+  --color-ink: #0A4F4F;
+  --color-ink-soft: #55706E;
 }
 
 :root {
@@ -96,7 +102,7 @@
   --sidebar-accent-foreground: 0 0% 100%;
   --sidebar-ring: 180 79% 24%;
 
-  --app-font-sans: 'Inter', sans-serif;
+  --app-font-sans: 'Poppins', sans-serif;
   --app-font-serif: 'Cormorant Garamond', serif;
   --app-font-mono: monospace;
   --radius: 0; 
@@ -233,3 +239,15 @@
 @media (prefers-reduced-motion: reduce) {
   .loader-glyph-loop { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
 }
+
+/* (hero frames no longer float) */
+@keyframes site-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.animate-site-float { animation: site-float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-site-float { animation: none; } }
+
+/* Hero photo wall: each column slowly scrolls on its own, in opposite directions. */
+@keyframes unfurl-up { to { transform: translateY(-50%); } }
+@keyframes unfurl-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.unfurl-up { animation: unfurl-up 60s linear infinite; }
+.unfurl-down { animation: unfurl-down 70s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .unfurl-up, .unfurl-down { animation: none; } }

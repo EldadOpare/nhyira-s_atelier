@@ -61,7 +61,7 @@ export default function AdminDashboard() {
             >
               <div className="flex items-center justify-between">
                 <p className="text-[10px] font-medium text-[#A8A29E] uppercase tracking-[0.1em]">{label}</p>
-                <Icon className="h-4 w-4 text-[#0D6E6E]" />
+                <Icon className="h-4 w-4 text-gold-dark" />
               </div>
               <p className="text-[32px] font-medium text-[#111827] leading-none">{value}</p>
             </div>
@@ -89,7 +89,7 @@ export default function AdminDashboard() {
                 </div>
                 {stats.recentEnquiries.map((enq) => (
                   <div key={enq.id} onClick={() => setSelectedEnquiry(enq)}
-                    className="grid grid-cols-12 gap-4 px-6 py-3.5 items-center hover:bg-[#FAFAF9] transition-colors cursor-pointer">
+                    className="grid grid-cols-12 gap-4 px-6 py-3.5 items-center hover:bg-stone-50 transition-colors cursor-pointer">
                     <div className="col-span-5">
                       <p className="text-[13px] font-medium text-[#111827]">{enq.name}</p>
                       <p className="text-[11px] text-[#BEBEBE] mt-0.5">{format(new Date(enq.createdAt), "MMM d, yyyy")}</p>
@@ -135,7 +135,7 @@ export default function AdminDashboard() {
                 {stats.enquiriesByService.map((item) => (
                   <div key={item.service} className="flex justify-between items-center">
                     <span className="text-[13px] text-[#4B5563] truncate pr-4">{item.service}</span>
-                    <span className="text-[13px] font-medium text-[#0D6E6E] bg-[#0D6E6E]/[0.08] px-2.5 py-0.5 rounded-[8px] min-w-[28px] text-center">{item.count}</span>
+                    <span className="text-[13px] font-medium text-gold-dark bg-gold-dark/[0.08] px-2.5 py-0.5 rounded-[8px] min-w-[28px] text-center">{item.count}</span>
                   </div>
                 ))}
               </div>

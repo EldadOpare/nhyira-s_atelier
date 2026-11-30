@@ -60,10 +60,10 @@ export default function AdminCategories() {
             onChange={(e) => setNewName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAdd()}
             placeholder="e.g. Bridal Showers"
-            className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-[#0D6E6E] focus-visible:border-[#0D6E6E] h-10 text-[13px]"
+            className="bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-gold-dark focus-visible:border-gold-dark h-10 text-[13px]"
           />
           <Button onClick={handleAdd} disabled={createCategory.isPending || !newName.trim()}
-            className="bg-[#0D6E6E] hover:bg-[#0A4F4F] text-white rounded-[8px] text-[13px] font-medium h-10 px-4 gap-1.5 shrink-0">
+            className="bg-ink hover:bg-gold text-white rounded-[8px] text-[13px] font-medium h-10 px-4 gap-1.5 shrink-0">
             <Plus size={15} /> Add
           </Button>
         </div>
@@ -86,11 +86,11 @@ export default function AdminCategories() {
                 {/* Reorder */}
                 <div className="flex flex-col">
                   <button onClick={() => handleMove(index, -1)} disabled={index === 0}
-                    className="text-[#C7C0B6] hover:text-[#0D6E6E] disabled:opacity-30" aria-label="Move up">
+                    className="text-[#C7C0B6] hover:text-gold-dark disabled:opacity-30" aria-label="Move up">
                     <ChevronUp size={15} />
                   </button>
                   <button onClick={() => handleMove(index, 1)} disabled={index === list.length - 1}
-                    className="text-[#C7C0B6] hover:text-[#0D6E6E] disabled:opacity-30" aria-label="Move down">
+                    className="text-[#C7C0B6] hover:text-gold-dark disabled:opacity-30" aria-label="Move down">
                     <ChevronDown size={15} />
                   </button>
                 </div>
@@ -102,9 +102,9 @@ export default function AdminCategories() {
                       onChange={(e) => setEditName(e.target.value)}
                       onKeyDown={(e) => { if (e.key === "Enter") handleSaveEdit(c.id); if (e.key === "Escape") setEditingId(null); }}
                       autoFocus
-                      className="flex-1 bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-[#0D6E6E] h-9 text-[13px]"
+                      className="flex-1 bg-white rounded-[8px] border-[#E7E5E4] focus-visible:ring-gold-dark h-9 text-[13px]"
                     />
-                    <button onClick={() => handleSaveEdit(c.id)} className="text-[#0D6E6E] hover:bg-[#0D6E6E]/10 rounded-[6px] p-1.5" aria-label="Save">
+                    <button onClick={() => handleSaveEdit(c.id)} className="text-gold-dark hover:bg-gold-dark/10 rounded-[6px] p-1.5" aria-label="Save">
                       <Check size={16} />
                     </button>
                     <button onClick={() => setEditingId(null)} className="text-[#AFAFAF] hover:bg-[#F1F0EE] rounded-[6px] p-1.5" aria-label="Cancel">
@@ -115,7 +115,7 @@ export default function AdminCategories() {
                   <>
                     <span className="flex-1 text-[14px] text-[#1C1917]">{c.name}</span>
                     <button onClick={() => { setEditingId(c.id); setEditName(c.name); }}
-                      className="text-[#C7C0B6] hover:text-[#0D6E6E] hover:bg-[#0D6E6E]/[0.06] rounded-[6px] p-1.5" aria-label="Rename">
+                      className="text-[#C7C0B6] hover:text-gold-dark hover:bg-gold-dark/[0.06] rounded-[6px] p-1.5" aria-label="Rename">
                       <Pencil size={14} />
                     </button>
                     <button onClick={() => handleDelete(c)}

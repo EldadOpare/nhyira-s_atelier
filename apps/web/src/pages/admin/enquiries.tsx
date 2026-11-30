@@ -44,7 +44,7 @@ export default function AdminEnquiries() {
         {["all", ...statuses].map(status => (
           <button key={status} onClick={() => setActiveTab(status)}
             className={`px-4 py-1.5 rounded-[8px] text-[12px] font-medium transition-colors capitalize ${
-              activeTab === status ? "bg-[#0D6E6E] text-white" : "text-[#AFAFAF] hover:bg-white hover:text-[#4B5563]"
+              activeTab === status ? "bg-gold-dark text-white" : "text-[#AFAFAF] hover:bg-white hover:text-[#4B5563]"
             }`}>
             {status}
           </button>
@@ -55,7 +55,7 @@ export default function AdminEnquiries() {
       <div className="animate-admin-fade-up admin-card bg-white border border-[#E7E5E4] rounded-[10px] overflow-hidden">
         {isLoading ? (
           <div className="p-8 space-y-3">
-            {[1, 2, 3, 4].map(i => <div key={i} className="h-12 bg-[#FAFAF9] rounded-[8px] animate-pulse" />)}
+            {[1, 2, 3, 4].map(i => <div key={i} className="h-12 bg-stone-50 rounded-[8px] animate-pulse" />)}
           </div>
         ) : !filteredEnquiries.length ? (
           <div className="p-14 text-center text-[#BEBEBE] text-[13px]">No enquiries found.</div>
@@ -72,7 +72,7 @@ export default function AdminEnquiries() {
               </div>
               {filteredEnquiries.map((enq) => (
                 <div key={enq.id} onClick={() => handleOpenPanel(enq)}
-                  className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#FAFAF9] transition-colors cursor-pointer">
+                  className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-stone-50 transition-colors cursor-pointer">
                   <div className="col-span-3 text-[13px] font-medium text-[#111827] truncate">{enq.name}</div>
                   <div className="col-span-3 text-[13px] text-[#6B7280] truncate">{enq.service}</div>
                   <div className="col-span-2 text-[12px] text-[#BEBEBE]">{format(new Date(enq.createdAt), "MMM d, yyyy")}</div>
@@ -86,7 +86,7 @@ export default function AdminEnquiries() {
             <div className="md:hidden divide-y divide-[#F1F0EE]">
               {filteredEnquiries.map((enq) => (
                 <div key={enq.id} onClick={() => handleOpenPanel(enq)}
-                  className="px-5 py-4 flex items-start justify-between gap-3 hover:bg-[#FAFAF9] transition-colors cursor-pointer active:bg-[#F1F0EE]">
+                  className="px-5 py-4 flex items-start justify-between gap-3 hover:bg-stone-50 transition-colors cursor-pointer active:bg-[#F1F0EE]">
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-medium text-[#111827] truncate">{enq.name}</p>
                     <p className="text-[12px] text-[#6B7280] mt-0.5 truncate">{enq.service}</p>

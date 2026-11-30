@@ -2,13 +2,13 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocation } from "wouter";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
-import { useListPortfolio } from "@workspace/api-client-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { HERO_IMAGES } from "@/lib/showcase";
 
 const loginSchema = z.object({
   email: z.string().email("Enter a valid email address"),
@@ -17,54 +17,43 @@ const loginSchema = z.object({
 
 type LoginForm = z.infer<typeof loginSchema>;
 
-function ImageSlideshow({ images }: { images: string[] }) {
-  const [current, setCurrent] = useState(0);
+const CAPTIONS = ["Balloon installations", "Bridal florals", "Backdrops & setups", "Curated gift sets", "Surprise setups"];
 
+/** Left side: the Atelier's work, changing slowly. */
+function Gallery() {
+  const [i, setI] = useState(0);
+  const slides = HERO_IMAGES.slice(0, 8);
   useEffect(() => {
-    if (images.length < 2) return;
-    const id = setInterval(() => {
-      setCurrent(prev => (prev + 1) % images.length);
-    }, 4000);
-    return () => clearInterval(id);
-  }, [images.length]);
-
-  if (!images.length) {
-    return <div className="w-full h-full bg-[#0A4F4F]" />;
-  }
+    const t = setInterval(() => setI((n) => (n + 1) % slides.length), 4500);
+    return () => clearInterval(t);
+  }, [slides.length]);
 
   return (
-    <div className="relative w-full h-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden bg-slate-900">
       <AnimatePresence>
         <motion.img
-          key={current}
-          src={images[current]}
+          key={i}
+          src={slides[i].src}
           alt=""
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, scale: 1.08 }}
+          animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="absolute inset-0 w-full h-full object-cover"
+          transition={{ duration: 1.6, ease: "easeOut" }}
+          className="absolute inset-0 h-full w-full object-cover"
         />
       </AnimatePresence>
-      <div className="absolute inset-0 bg-[#0A4F4F]/40" />
-
-      {/* Brand overlay */}
-      <div className="absolute bottom-10 left-10">
-        <p className="font-brand text-4xl text-white">Nhyira's</p>
-        <p className="font-label text-[10px] tracking-[0.3em] text-white/70 uppercase mt-1">Atelier</p>
-      </div>
-
-      {/* Dots */}
-      {images.length > 1 && (
-        <div className="absolute bottom-10 right-10 flex gap-1.5">
-          {images.map((_, i) => (
-            <div
-              key={i}
-              className={`h-1 rounded-full transition-all duration-500 ${i === current ? "w-5 bg-white" : "w-1.5 bg-white/40"}`}
-            />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20" />
+      <div className="absolute inset-x-10 bottom-10 flex items-end justify-between text-white">
+        <div>
+          <p className="font-brand text-5xl leading-none">Nhyira's</p>
+          <p className="mt-2 text-sm text-white/80">{CAPTIONS[i % CAPTIONS.length]}</p>
+        </div>
+        <div className="flex gap-1.5">
+          {slides.map((_, n) => (
+            <span key={n} className={`h-1 rounded-full transition-all duration-500 ${n === i ? "w-6 bg-white" : "w-1.5 bg-white/40"}`} />
           ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -73,15 +62,10 @@ export default function AdminLogin() {
   const [, setLocation] = useLocation();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { data: portfolio } = useListPortfolio();
-
-  const images = useRef<string[]>([]);
-
-  if (images.current.length === 0 && portfolio?.length) {
-    const allImages = portfolio.flatMap((item: any) => item.images as string[]).filter(Boolean);
-    const shuffled = [...allImages].sort(() => Math.random() - 0.5);
-    images.current = shuffled.slice(0, 8);
-  }
+  useEffect(() => {
+    document.documentElement.classList.add("admin-theme");
+    return () => document.documentElement.classList.remove("admin-theme");
+  }, []);
 
   const form = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -107,88 +91,61 @@ export default function AdminLogin() {
     setLocation("/admin/dashboard");
   };
 
-  return (
-    <div className="min-h-screen flex">
+  const field = "h-11 rounded-xl border border-slate-200 bg-white px-4 text-sm shadow-none placeholder:text-slate-400 focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/20";
 
-      {/* Left — 65% image slideshow */}
-      <div className="hidden lg:block lg:w-[65%] relative">
-        <ImageSlideshow images={images.current} />
+  return (
+    <div className="flex min-h-screen bg-white">
+      <div className="relative hidden lg:block lg:w-[58%]">
+        <Gallery />
       </div>
 
-      {/* Vertical divider */}
-      <div className="hidden lg:block w-px bg-[#0A4F4F]/15 flex-shrink-0" />
-
-      {/* Right — 35% login form */}
-      <div className="w-full lg:w-[35%] bg-white flex items-center justify-center px-10 py-16">
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          className="w-full max-w-sm"
-        >
-          <div className="mb-12">
-            <h1 className="font-brand text-5xl text-[#C9A84C] mb-1">Nhyira's</h1>
-            <p className="font-label text-[10px] tracking-[0.3em] text-[#0A4F4F]/60 uppercase">Atelier Admin</p>
-          </div>
+      <div className="flex w-full items-center justify-center px-6 py-14 lg:w-[42%]">
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="w-full max-w-sm">
+          <p className="font-brand text-5xl leading-none text-gold">Nhyira's</p>
+          <h1 className="mt-8 text-2xl font-medium tracking-tight text-ink">Welcome back</h1>
+          <p className="mt-2 text-sm text-slate-500">Sign in to manage your portfolio and enquiries.</p>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="mt-8 space-y-5">
               <FormField
                 control={form.control}
                 name="email"
-                render={({ field }) => (
+                render={({ field: f }) => (
                   <FormItem>
-                    <FormLabel className="font-label text-[10px] tracking-[0.2em] text-[#0A4F4F] uppercase">Email</FormLabel>
+                    <FormLabel className="text-xs font-medium text-slate-700">Email</FormLabel>
                     <FormControl>
-                      <Input
-                        type="email"
-                        placeholder="you@example.com"
-                        {...field}
-                        className="border-0 border-b border-[#0A4F4F]/20 focus-visible:ring-0 focus-visible:border-[#0A4F4F] rounded-none bg-transparent h-11 px-0 text-[#0A4F4F]"
-                      />
+                      <Input type="email" placeholder="you@example.com" {...f} className={field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-
               <FormField
                 control={form.control}
                 name="password"
-                render={({ field }) => (
+                render={({ field: f }) => (
                   <FormItem>
-                    <FormLabel className="font-label text-[10px] tracking-[0.2em] text-[#0A4F4F] uppercase">Password</FormLabel>
+                    <FormLabel className="text-xs font-medium text-slate-700">Password</FormLabel>
                     <FormControl>
-                      <Input
-                        type="password"
-                        placeholder="••••••••"
-                        {...field}
-                        className="border-0 border-b border-[#0A4F4F]/20 focus-visible:ring-0 focus-visible:border-[#0A4F4F] rounded-none bg-transparent h-11 px-0 text-[#0A4F4F]"
-                      />
+                      <Input type="password" placeholder="••••••••" {...f} className={field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-
-              <div className="pt-4">
-                <Button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full bg-[#0A4F4F] hover:bg-[#0D6E6E] text-white font-label tracking-[0.2em] text-xs uppercase rounded-[10px] h-12 transition-colors"
-                >
-                  {isLoading ? "SIGNING IN…" : "SIGN IN"}
-                </Button>
-              </div>
-
-              {error && (
-                <p className="text-red-500 text-xs text-center font-sans">{error}</p>
-              )}
+              <Button
+                type="submit"
+                disabled={isLoading}
+                className="h-12 w-full rounded-xl bg-ink text-sm font-medium text-white transition-colors hover:bg-gold"
+              >
+                {isLoading ? "Signing in…" : "Sign in"}
+              </Button>
+              {error && <p className="text-center text-xs text-red-500">{error}</p>}
             </form>
           </Form>
+          <p className="mt-8 text-center text-xs text-slate-400">Admin access only. Accounts are added by the Atelier.</p>
         </motion.div>
       </div>
-
     </div>
   );
 }
